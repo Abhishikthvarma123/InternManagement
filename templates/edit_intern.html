@@ -1,0 +1,101 @@
+<!-- templates/edit_intern.html -->
+{% extends "base.html" %}
+{% block title %}Edit Intern - Interns Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h2 mb-1">Edit Intern</h1>
+            <p class="text-muted">Update intern details</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ intern.name }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ intern.email }}" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="department" class="form-label">Department *</label>
+                                <select class="form-select" id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="Testing" {{ 'selected' if intern.department == 'Testing' else '' }}>Testing</option>
+                                    <option value="B & I" {{ 'selected' if intern.department == 'BnI' else '' }}>Build n Integration</option>
+                                    <option value="Development" {{ 'selected' if intern.department == 'Development' else '' }}>Development</option>
+                                    <!-- <option value="Finance" {{ 'selected' if intern.department == 'Finance' else '' }}>Finance</option>
+                                    <option value="Design" {{ 'selected' if intern.department == 'Design' else '' }}>Design</option>
+                                    <option value="Operations" {{ 'selected' if intern.department == 'Operations' else '' }}>Operations</option> -->
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Active" {{ 'selected' if intern.status == 'Active' else '' }}>Active</option>
+                                    <option value="Completed" {{ 'selected' if intern.status == 'Completed' else '' }}>Completed</option>
+                                    <option value="On Hold" {{ 'selected' if intern.status == 'On Hold' else '' }}>On Hold</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_date" class="form-label">Start Date *</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" value="{{ intern.start_date }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" value="{{ intern.end_date or '' }}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ intern.phone or '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="university" class="form-label">University</label>
+                                <input type="text" class="form-control" id="university" name="university" value="{{ intern.university or '' }}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="mentor" class="form-label">Mentor</label>
+                                <input type="text" class="form-control" id="mentor" name="mentor" value="{{ intern.mentor or '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="skills" class="form-label">Skills</label>
+                                <input type="text" class="form-control" id="skills" name="skills" value="{{ intern.skills or '' }}" placeholder="e.g., Python, JavaScript, Design">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ url_for('interns_list') }}" class="btn btn-secondary btn-custom">
+                                <i class="fas fa-arrow-left me-2"></i>Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-custom">
+                                <i class="fas fa-save me-2"></i>Update Intern
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
