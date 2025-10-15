@@ -1,4 +1,3 @@
-
 <!-- templates/add_intern.html -->
 {% extends "base.html" %}
 {% block title %}Add Intern - Interns Management{% endblock %}
@@ -12,7 +11,7 @@
             <p class="text-muted">Fill in the details to add a new intern</p>
         </div>
     </div>
-
+    
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="card">
@@ -37,9 +36,6 @@
                                     <option value="Testing">Testing</option>
                                     <option value="BnI">Build n Integration</option>
                                     <option value="Development">Development</option>
-                                    <!-- <option value="Finance">Finance</option>
-                                    <option value="Design">Design</option>
-                                    <option value="Operations">Operations</option> -->
                                 </select>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -65,8 +61,10 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone</label>
-                                <input type="tel" class="form-control" id="phone" name="phone">
+                                <label for="phone" class="form-label">Phone *</label>
+                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter 10-digit phone number"
+                                       pattern="\d{10}" maxlength="10" required
+                                       oninput="this.value=this.value.replace(/[^0-9]/g,'');">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="university" class="form-label">University</label>
@@ -100,4 +98,3 @@
     </div>
 </div>
 {% endblock %}
-

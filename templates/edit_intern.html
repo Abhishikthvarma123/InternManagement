@@ -11,7 +11,7 @@
             <p class="text-muted">Update intern details</p>
         </div>
     </div>
-
+    
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="card">
@@ -34,11 +34,8 @@
                                 <select class="form-select" id="department" name="department" required>
                                     <option value="">Select Department</option>
                                     <option value="Testing" {{ 'selected' if intern.department == 'Testing' else '' }}>Testing</option>
-                                    <option value="B & I" {{ 'selected' if intern.department == 'BnI' else '' }}>Build n Integration</option>
+                                    <option value="BnI" {{ 'selected' if intern.department == 'BnI' else '' }}>Build n Integration</option>
                                     <option value="Development" {{ 'selected' if intern.department == 'Development' else '' }}>Development</option>
-                                    <!-- <option value="Finance" {{ 'selected' if intern.department == 'Finance' else '' }}>Finance</option>
-                                    <option value="Design" {{ 'selected' if intern.department == 'Design' else '' }}>Design</option>
-                                    <option value="Operations" {{ 'selected' if intern.department == 'Operations' else '' }}>Operations</option> -->
                                 </select>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -64,8 +61,10 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ intern.phone or '' }}">
+                                <label for="phone" class="form-label">Phone *</label>
+                                <input type="text" class="form-control" id="phone" name="phone" value="{{ intern.phone or '' }}"
+                                       pattern="\d{10}" maxlength="10" required
+                                       oninput="this.value=this.value.replace(/[^0-9]/g,'');">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="university" class="form-label">University</label>

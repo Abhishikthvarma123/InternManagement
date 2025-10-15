@@ -1,81 +1,58 @@
-
-<!-- templates/dashboard.html -->
 {% extends "base.html" %}
 {% block title %}Dashboard - Interns Management{% endblock %}
 
 {% block content %}
 <div class="container-fluid p-4">
-    <!-- Header -->
-    <div class="row mb-4">
-        <div class="col">
+
+    <!-- Header with Welcome + Logout -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
             <h1 class="h2 mb-1">Dashboard</h1>
-            <p class="text-muted">Overview of intern management system</p>
+            <p class="text-muted">Intern Management Tool</p>
+        </div>
+        <div class="d-flex align-items-center">
+            <span class="me-3 fw-bold text-dark" style="font-size: 1.25rem;">
+                 Welcome, {{ session['username'] }}
+            </span>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger px-4 py-2" style="font-weight: 500; border-radius: 8px;">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </a>
         </div>
     </div>
+    
 
     <!-- Stats Cards -->
-    <div class="row mb-4">
-        <div class="col-lg-3 col-md-6 mb-3">
-            <div class="card gradient-card-blue h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="me-3">
-                        <i class="fas fa-users fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="card-title mb-1">Total Interns</h5>
-                        <h2 class="mb-0">{{ stats.total }}</h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-lg-3 col-md-6 mb-3">
-            <div class="card gradient-card-green h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="me-3">
-                        <i class="fas fa-user-check fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="card-title mb-1">Active Interns</h5>
-                        <h2 class="mb-0">{{ stats.active }}</h2>
+    <div class="row mb-4 g-3">
+        {% set card_classes = ['gradient-card-blue','gradient-card-green','gradient-card-purple','gradient-card-orange'] %}
+        {% set card_icons = ['fa-users','fa-user-check','fa-graduation-cap','fa-building'] %}
+        {% set card_titles = ['Total Interns','Active Interns','Completed','Departments'] %}
+        {% set card_values = [stats.total, stats.active, stats.completed, stats.departments|length] %}
+        {% set card_links = [url_for('interns_list'), url_for('interns_list') + '?status=Active', url_for('interns_list') + '?status=Completed', url_for('interns_list')] %}
+
+        {% for i in range(4) %}
+        <div class="col-xl-3 col-lg-6 col-md-6">
+            <a href="{{ card_links[i] }}" class="text-decoration-none">
+                <div class="card {{ card_classes[i] }} h-100 shadow-sm">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas {{ card_icons[i] }} fa-2x"></i>
+                        </div>
+                        <div>
+                            <h6 class="card-title text-uppercase mb-1" style="font-size: 0.85rem;">{{ card_titles[i] }}</h6>
+                            <h3 class="mb-0 fw-bold">{{ card_values[i] }}</h3>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </a>
         </div>
-        
-        <div class="col-lg-3 col-md-6 mb-3">
-            <div class="card gradient-card-purple h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="me-3">
-                        <i class="fas fa-graduation-cap fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="card-title mb-1">Completed</h5>
-                        <h2 class="mb-0">{{ stats.completed }}</h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-lg-3 col-md-6 mb-3">
-            <div class="card gradient-card-orange h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="me-3">
-                        <i class="fas fa-building fa-2x"></i>
-                    </div>
-                    <div>
-                        <h5 class="card-title mb-1">Departments</h5>
-                        <h2 class="mb-0">{{ stats.departments|length }}</h2>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {% endfor %}
     </div>
 
+    <!-- Charts and Recent Interns -->
     <div class="row">
         <!-- Department Chart -->
         <div class="col-lg-6 mb-4">
-            <div class="card h-100">
+            <div class="card h-100 shadow-sm">
                 <div class="card-header bg-transparent">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-chart-pie me-2"></i>Interns by Department
@@ -88,82 +65,64 @@
         </div>
 
         <!-- Recent Interns -->
-<div class="col-lg-6 mb-4">
-    <div class="card h-100">
-        <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0">
-                <i class="fas fa-clock me-2"></i>Recent Interns
-            </h5>
-            <a href="{{ url_for('interns_list') }}" class="btn btn-sm btn-outline-primary">View All</a>
-        </div>
-        <div class="card-body p-0">
-            {% if recent_interns %}
-                <div class="list-group list-group-flush">
-                    {% for intern in recent_interns %}
-                    <div class="list-group-item d-flex align-items-center">
-                        <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
-                            {{ intern['name'][0] if intern['name'] else 'N' }}
-                        </div>
-                        <div class="flex-grow-1">
-                            <h6 class="mb-1">{{ intern['name'] }}</h6>
-                            <small class="text-muted">
-                                {{ intern['department'] if intern['department'] else 'No Department' }}
-                            </small>
-                        </div>
-                        <span class="badge bg-success badge-custom">
-                            {{ intern['status'] if intern['status'] else 'Active' }}
-                        </span>
-                    </div>
-                    {% endfor %}
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clock me-2"></i>Recent Interns
+                    </h5>
+                    <a href="{{ url_for('interns_list') }}" class="btn btn-sm btn-outline-primary">View All</a>
                 </div>
-            {% else %}
-                <div class="text-center py-4">
-                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
-                    <p class="text-muted">No interns found</p>
-                    <a href="{{ url_for('add_intern') }}" class="btn btn-primary">Add First Intern</a>
+                <div class="card-body p-0">
+                    {% if recent_interns %}
+                        <div class="list-group list-group-flush">
+                            {% for intern in recent_interns %}
+                            <div class="list-group-item d-flex align-items-center">
+                                <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                    {{ intern['name'][0] if intern['name'] else 'N' }}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ intern['name'] }}</h6>
+                                    <small class="text-muted">
+                                        {{ intern['department'] if intern['department'] else 'No Department' }}
+                                    </small>
+                                </div>
+                                <span class="badge 
+                                    {% if intern['status'] == 'Active' %}bg-success
+                                    {% elif intern['status'] == 'On-Hold' %}bg-warning text-dark
+                                    {% else %}bg-secondary{% endif %} badge-custom">
+                                    {{ intern['status'] if intern['status'] else 'Active' }}
+                                </span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No interns found</p>
+                        </div>
+                    {% endif %}
                 </div>
-            {% endif %}
+            </div>
         </div>
-    </div>
-</div>
-
     </div>
 </div>
 
 <script>
-    // Department Chart
     document.addEventListener('DOMContentLoaded', function() {
         const ctx = document.getElementById('departmentChart').getContext('2d');
         const departmentData = {{ stats.departments|tojson }};
-        
         const labels = Object.keys(departmentData);
         const data = Object.values(departmentData);
-        const colors = [
-            '#667eea', '#764ba2', '#f093fb', '#f5576c',
-            '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
-        ];
-        
+        const colors = ['#667eea','#764ba2','#f093fb','#f5576c','#4facfe','#00f2fe','#43e97b','#38f9d7'];
         new Chart(ctx, {
             type: 'doughnut',
-            data: {
-                labels: labels,
-                datasets: [{
-                    data: data,
-                    backgroundColor: colors.slice(0, labels.length),
-                    borderWidth: 0
-                }]
-            },
+            data: { labels, datasets: [{ data, backgroundColor: colors.slice(0, labels.length), borderWidth: 0 }] },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            padding: 20,
-                            usePointStyle: true
-                        }
-                    }
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }
                 }
             }
         });
